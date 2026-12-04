@@ -1,0 +1,19 @@
+{
+  "name": "hotline-shift-assistant",
+  "version": "1.0.0",
+  "description": "Chat-based shift assistant for St. Louis Rapid Response hotline volunteers, backed by Claude and Airtable.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "cookie-session": "^2.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
