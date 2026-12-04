@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hotline Shift Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Hotline Shift Assistant</div>
+      <div class="volunteer" id="volunteerName">Volunteer</div>
+      <div class="timer" id="shiftTimer">00:00</div>
+      <button class="ghost" id="resetBtn">New conversation</button>
+      <button class="ghost" id="logoutBtn">End shift / sign out</button>
+      <div class="hint">
+        Everything here is a assistant for you, the operator — it never talks to the caller directly.
+        Relay its questions and your answers between it and the person on the phone.
+      </div>
+    </aside>
+    <main class="chat">
+      <div class="messages" id="messages"></div>
+      <form class="composer" id="composer">
+        <textarea id="input" placeholder="Tell it what Nextiva shows, ask it to look someone up, or describe the call…" rows="2"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

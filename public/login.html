@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hotline Shift Assistant — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal-dark: #0B2E2B;
+    --teal: #0F3D3A;
+    --cream: #FAF8F4;
+    --amber: #F2A65A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--teal-dark);
+    font-family: Inter, sans-serif;
+    color: var(--cream);
+  }
+  .card {
+    background: var(--teal);
+    border-radius: 16px;
+    padding: 40px;
+    width: 340px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  p.sub { margin: 0 0 24px; opacity: 0.75; font-size: 14px; }
+  label { display: block; font-size: 13px; margin-bottom: 6px; opacity: 0.85; }
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.06);
+    color: var(--cream);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  input:focus { outline: 2px solid var(--amber); }
+  button {
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    border: none;
+    background: var(--amber);
+    color: #2b1a05;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.05); }
+  .error { color: var(--amber); font-size: 13px; margin-top: 10px; min-height: 16px; }
+</style>
+</head>
+<body>
+  <form class="card" id="loginForm">
+    <h1>Hotline Shift Assistant</h1>
+    <p class="sub">St. Louis Rapid Response Coalition</p>
+    <label for="name">Your first name</label>
+    <input id="name" name="name" autocomplete="off" required />
+    <label for="passcode">Shift passcode</label>
+    <input id="passcode" name="passcode" type="password" autocomplete="off" required />
+    <button type="submit">Start shift</button>
+    <div class="error" id="error"></div>
+  </form>
+  <script>
+    const form = document.getElementById("loginForm");
+    const errorEl = document.getElementById("error");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.textContent = "";
+      const name = document.getElementById("name").value;
+      const passcode = document.getElementById("passcode").value;
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, passcode }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          errorEl.textContent = data.error || "Could not sign in.";
+          return;
+        }
+        window.location.href = "/";
+      } catch (err) {
+        errorEl.textContent = "Could not reach the server.";
+      }
+    });
+  </script>
+</body>
+</html>
