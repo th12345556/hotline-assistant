@@ -113,7 +113,7 @@ async function init() {
     volunteerName = data.volunteerName;
     volunteerNameEl.textContent = data.volunteerName;
     addBubble("system", "Shift started.");
-    addBubble("assistant", openingLine());
+    addAssistantBubble(openingLine());
   } catch (err) {
     window.location.href = "/login.html";
   }
@@ -131,7 +131,7 @@ resetBtn.addEventListener("click", async () => {
   await fetch("/api/reset", { method: "POST" });
   messagesEl.innerHTML = "";
   addBubble("system", "New conversation started.");
-  addBubble("assistant", openingLine());
+  addAssistantBubble(openingLine());
 });
 
 logoutBtn.addEventListener("click", async () => {
