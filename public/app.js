@@ -13,7 +13,7 @@ function openingLine() {
   const name = volunteerName || "there";
   return (
     `Hi, ${name}. I am an assistant to help answer questions or look up people in Airtable.\n` +
-    `OPTIONS: Look up a referral|I'm on a call now`
+    `OPTIONS: Look up a referral|I'm on a call now|No calls right now -- does anyone need a callback?`
   );
 }
 setInterval(() => {
