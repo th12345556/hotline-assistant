@@ -7,6 +7,12 @@ const volunteerNameEl = document.getElementById("volunteerName");
 const timerEl = document.getElementById("shiftTimer");
 
 let shiftStart = Date.now();
+let volunteerName = "";
+
+function openingLine() {
+  const name = volunteerName || "there";
+  return `Hi, ${name}. I am an assistant to help answer questions or look up people in Airtable. Do you have someone you'd like context on, or are you on the phone with someone now? If so, how can I help?`;
+}
 setInterval(() => {
   const secs = Math.floor((Date.now() - shiftStart) / 1000);
   const mm = String(Math.floor(secs / 60)).padStart(2, "0");
@@ -31,9 +37,10 @@ async function init() {
       return;
     }
     const data = await res.json();
+    volunteerName = data.volunteerName;
     volunteerNameEl.textContent = data.volunteerName;
     addBubble("system", "Shift started.");
-    addBubble("assistant", "Welcome to the hotline. Would you like to get started?");
+    addBubble("assistant", openingLine());
   } catch (err) {
     window.location.href = "/login.html";
   }
@@ -77,7 +84,7 @@ resetBtn.addEventListener("click", async () => {
   await fetch("/api/reset", { method: "POST" });
   messagesEl.innerHTML = "";
   addBubble("system", "New conversation started.");
-  addBubble("assistant", "Welcome to the hotline. Would you like to get started?");
+  addBubble("assistant", openingLine());
 });
 
 logoutBtn.addEventListener("click", async () => {
