@@ -1,9 +1,9 @@
-# Hotline Operator Manual (bundled reference copy)
+# Hotline Operator Manual (fallback snapshot only)
 
-> This is a static snapshot bundled with the app for the assistant to search and quote from.
-> The live, editable version is the Claude Doc at:
-> https://claude.ai/artifact/3WWpa3EDBmXBx646o2yhYJ
-> Re-export and replace this file whenever the live Doc changes meaningfully (see README.md).
+> The app no longer reads this file in normal operation -- it fetches the live Operator Manual
+> from a Google Doc (see GOOGLE_DOC_MANUAL_ID in README.md) and only falls back to this file if
+> that Doc can't be reached. Keep this as a rough backup by occasionally re-exporting the Doc
+> and replacing this file, but day-to-day edits belong in the Doc, not here.
 
 ## How This Manual Works
 

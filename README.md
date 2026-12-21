@@ -73,6 +73,9 @@ the way this app needs to. You (or whoever administers the base) need to:
    - `SESSION_SECRET` -- any long random string (mash the keyboard, or run
      `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
      on any computer with Node installed)
+   - `GOOGLE_DOC_MANUAL_ID` -- the Operator Manual Google Doc's ID (see
+     "Operator Manual (live Google Doc)" below). Optional, but without it the
+     assistant only ever has the older bundled snapshot in `data/operator-manual.md`.
 6. Click **Create Web Service**. Render will build and start it -- takes a couple
    of minutes the first time.
 7. Once it's live, Render gives you a URL like
@@ -91,22 +94,62 @@ Render's cheapest paid tier (~$7/month) keeps it always on.
 3. Try a lookup: "look up Rosa M." (or any real name in your Hotline Contacts table)
    to confirm Airtable access is really working end to end.
 
+## Operator Manual (live Google Doc)
+
+The Operator Manual -- the thing new-caller scripts, escalation rules, and facility
+info come from -- is no longer bundled into the app as a static file. Instead the
+app fetches it live from a Google Doc, so anyone with edit access can update what
+the assistant knows without a code change or redeploy.
+
+1. A Doc called **"Hotline Operator Manual (Live)"** already exists in Drive with
+   the Manual's content. Find its ID in the Doc's URL:
+   `https://docs.google.com/document/d/`**`THIS_PART`**`/edit`.
+2. Share the Doc so the app can read it: **Share -> General access -> Anyone with
+   the link -> Viewer** (or **Editor**, if you also want link-sharing to double as
+   how people edit it -- see the note below). This step has to be done from your
+   own Google account; it isn't something an API call can grant on your behalf.
+3. Also share it (as **Editor**) with anyone specific who should be able to update
+   it -- other coordinators, say -- the usual way (their email address, not just
+   the link).
+4. In Render, set the `GOOGLE_DOC_MANUAL_ID` environment variable to the ID from
+   step 1, then redeploy (or it'll pick it up on the next natural restart).
+
+Once that's set, the app re-fetches the Doc's current text at most once a day
+(cached in between so it isn't hitting Google on every message) and uses whatever
+it finds. If the Doc isn't shared publicly yet, isn't reachable, or
+`GOOGLE_DOC_MANUAL_ID` isn't set, the app quietly falls back to the bundled
+`data/operator-manual.md` snapshot instead of breaking -- so it's safe to deploy
+before finishing the sharing step above, and safe if Google is ever briefly
+unreachable.
+
+A note on "Anyone with the link -- Viewer" vs "Editor": Viewer is enough for the
+app itself (it only reads the Doc's export, never writes to it) and is the
+tighter default. Editor-by-link is simpler if you want any hotline volunteer with
+the link to be able to fix a typo without being added by name, but it also means
+anyone who gets the link -- forwarded, pasted somewhere, etc. -- can change what
+the assistant tells operators and callers. Given what's in this Manual (phone
+numbers, facility contacts, escalation steps), the safer combination is usually
+Viewer for the link plus named Editor access for the specific people who maintain
+it -- but that's a judgment call for whoever runs the hotline, not something this
+app enforces.
+
 ## What this app does and doesn't do yet
 
 **Does:**
 - Chat-based shift assistant, gated behind a shared passcode.
 - Looks up and updates Hotline Contacts records in Airtable (read + write).
 - Lists open DIVA follow-ups for quiet-shift downtime suggestions.
-- Works from a bundled copy of the Operator Manual and the Parental POA template,
-  and says plainly when something isn't covered.
+- Works from the live Operator Manual Google Doc (see above) plus a bundled copy
+  of the Parental POA template, and says plainly when something isn't covered.
 
 **Doesn't (yet):**
 - No live Nextiva connection -- the assistant asks the operator what Nextiva shows,
   rather than checking it automatically. Nextiva doesn't currently offer this kind
   of integration; this would need Nextiva API access if that changes.
-- The bundled Operator Manual and POA template are a **snapshot**, not a live sync
-  with the Claude Docs versions. If those get edited, re-export their text and
-  replace `data/operator-manual.md` / `data/poa-template.md`, then redeploy.
+- The bundled POA template is a **snapshot**, not a live sync with its Claude Docs
+  version. If that gets edited, re-export its text and replace
+  `data/poa-template.md`, then redeploy. (The Operator Manual itself is no longer
+  in this category -- see above.)
 - Individual volunteer accounts -- everyone shares one passcode and shows up as
   whatever first name they typed. Fine for a small trusted group; worth revisiting
   if the team grows or you want to see who logged a given note.
